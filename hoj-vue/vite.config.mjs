@@ -1,19 +1,30 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { gzipSync } from 'node:zlib'
-import { defineConfig } from 'vite'
+import { defineConfig, normalizePath } from 'vite'
 import vue from '@vitejs/plugin-vue'
+
+const blocklyMediaDirectory = new URL('./node_modules/blockly/media/', import.meta.url)
+const blocklyMediaPath = 'blockly-media/'
 
 function staticAssetsPlugin() {
   return {
-    name: 'hoj-favicon',
+    name: 'hoj-static-assets',
     generateBundle() {
       this.emitFile({
         type: 'asset',
         fileName: 'favicon.ico',
         source: readFileSync(fileURLToPath(new URL('./public/favicon.ico', import.meta.url)))
       })
+      for (const file of readdirSync(blocklyMediaDirectory, { withFileTypes: true })) {
+        if (!file.isFile()) continue
+        this.emitFile({
+          type: 'asset',
+          fileName: `${blocklyMediaPath}${file.name}`,
+          source: readFileSync(new URL(file.name, blocklyMediaDirectory))
+        })
+      }
     }
   }
 }
@@ -48,6 +59,7 @@ export default defineConfig({
   resolve: {
     extensions: ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json', '.vue'],
     alias: {
+      [`/${blocklyMediaPath}`]: normalizePath(fileURLToPath(blocklyMediaDirectory)),
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },

@@ -349,6 +349,7 @@ export default {
     registerOjBlocks()
     this.workspace = markRaw(Blockly.inject(this.$refs.canvas, {
       toolbox: this.toolbox(),
+      media: `${import.meta.env.BASE_URL}blockly-media/`,
       sounds: false,
       trashcan: true,
       scrollbars: true,
