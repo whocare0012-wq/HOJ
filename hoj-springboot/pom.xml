@@ -71,7 +71,7 @@
             因此必须在 dependencyManagement 中、各 BOM 之前显式声明（先声明者生效）。
         -->
         <spring-framework.version>5.3.39</spring-framework.version>
-        <tomcat.version>9.0.122</tomcat.version>
+        <tomcat.version>9.0.124</tomcat.version>
         <jackson.version>2.18.11</jackson.version>
         <snakeyaml.version>2.2</snakeyaml.version>
         <bouncycastle.version>1.85</bouncycastle.version>
