@@ -357,6 +357,13 @@ export const m = {
   Recent_7_Days_AC_Rank: '最近一周过题榜单',
   Other_OJ_Contest: '其它OJ的近期比赛',
   Latest_Problem: '最新题目',
+  Quick_Links: '快速导航',
+  Site_Blockly_Name: 'STARK 编程营',
+  Site_Blockly_Desc: 'Scratch课堂',
+  Site_IoT_Name: 'STARK IoT',
+  Site_IoT_Desc: '创客课堂',
+  Site_Contest_Name: 'STARK 编程竞赛',
+  Site_Contest_Desc: 'Stark竞赛',
   Supported_Remote_Online_Judge: '支持的远程评测平台',
   Statistics_Submissions_In_The_Last_Week: '最近一周提交统计',
 

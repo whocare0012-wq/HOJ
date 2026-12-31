@@ -455,6 +455,33 @@
             </vxe-table-column>
           </vxe-table>
         </el-card>
+        <el-card class="card-top home-block order-sites">
+          <template #header>
+            <div class="clearfix">
+              <span class="panel-title home-title">
+                <i class="fa fa-th-large"></i> {{ $t('m.Quick_Links') }}
+              </span>
+            </div>
+          </template>
+          <div class="site-link-grid">
+            <a
+              v-for="site in siteLinks"
+              :key="site.url"
+              :href="site.url"
+              target="_blank"
+              rel="noopener"
+              class="site-link"
+            >
+              <img
+                :src="site.logo"
+                alt=""
+                class="site-link-logo"
+              />
+              <span class="site-link-name">{{ $t(site.name) }}</span>
+              <span class="site-link-desc">{{ $t(site.desc) }}</span>
+            </a>
+          </div>
+        </el-card>
         <el-card class="card-top home-block order-remote">
           <template #header>
             <div
@@ -529,6 +556,9 @@ import gymLogo from '@/assets/gym-logo.png'
 import atcoderLogo from '@/assets/atcoder-logo.png'
 import spojLogo from '@/assets/spoj-logo.png'
 import libreLogo from '@/assets/libre-logo.png'
+import starkBlockyLogo from '@/assets/stark-blocky-logo.svg'
+import starkIotLogo from '@/assets/stark-iot-logo.svg'
+import starkContestLogo from '@/assets/stark-contest-logo.svg'
 const Announcements = defineAsyncComponent(() => import("@/components/oj/common/Announcements.vue"));
 const SubmissionStatistic = defineAsyncComponent(() => import("@/components/oj/home/SubmissionStatistic.vue"));
 const RECENT_AC_RANK_REFRESH_INTERVAL = 60000;
@@ -589,6 +619,26 @@ export default {
       // 已允许加载的轮播图下标：首屏只加载当前和下一张
       carouselLoaded: { 0: true, 1: true },
       srcHight: "440px",
+      siteLinks: [
+        {
+          url: "https://www.starkblocky.cn/",
+          name: "m.Site_Blockly_Name",
+          desc: "m.Site_Blockly_Desc",
+          logo: starkBlockyLogo,
+        },
+        {
+          url: "https://iot.starkbcy.cn",
+          name: "m.Site_IoT_Name",
+          desc: "m.Site_IoT_Desc",
+          logo: starkIotLogo,
+        },
+        {
+          url: "https://contest.starkbcy.cn",
+          name: "m.Site_Contest_Name",
+          desc: "m.Site_Contest_Desc",
+          logo: starkContestLogo,
+        },
+      ],
       remoteJudgeList: [
         {
           url: "http://acm.hdu.edu.cn",
@@ -1141,6 +1191,46 @@ export default {
   font-weight: 500;
   line-height: 30px;
 }
+.site-link-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.site-link {
+  align-items: center;
+  border: 1px solid #409eff;
+  border-radius: 4px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 6px 12px;
+  text-align: center;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.site-link:hover,
+.site-link:focus-visible {
+  background-color: #ecf5ff;
+  box-shadow: 0 2px 8px rgba(64, 158, 255, 0.25);
+}
+.site-link-logo {
+  height: 40px;
+  width: 40px;
+}
+.site-link-name {
+  color: #303133;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.site-link-desc {
+  color: #737880;
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
 .oj-logo {
   box-sizing: border-box;
   border: 1px solid rgba(0, 0, 0, 0.15);
@@ -1286,9 +1376,10 @@ li {
   .order-announcements { order: 3; }
   .order-contests { order: 4; }
   .order-rank { order: 5; }
-  .order-statistic { order: 6; }
-  .order-latest { order: 7; }
-  .order-remote { order: 8; }
+  .order-sites { order: 6; }
+  .order-statistic { order: 7; }
+  .order-latest { order: 8; }
+  .order-remote { order: 9; }
 }
 
 @media screen and (max-width: 768px) {
@@ -1303,6 +1394,9 @@ li {
   :deep(.remote-judge-grid > .el-col) {
     padding-left: 5px !important;
     padding-right: 5px !important;
+  }
+  .site-link-grid {
+    gap: 10px;
   }
   .oj-logo {
     margin-bottom: 8px;

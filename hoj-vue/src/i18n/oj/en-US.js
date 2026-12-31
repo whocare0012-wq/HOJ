@@ -357,6 +357,13 @@ export const m = {
   Recent_7_Days_AC_Rank: 'Rank: Accepted In The Last Week',
   Other_OJ_Contest: 'Other Online Judge Contest',
   Latest_Problem: 'Latest Problem',
+  Quick_Links: 'Quick Links',
+  Site_Blockly_Name: 'STARK Coding Camp',
+  Site_Blockly_Desc: 'Scratch Classroom',
+  Site_IoT_Name: 'STARK IoT',
+  Site_IoT_Desc: 'Maker Classroom',
+  Site_Contest_Name: 'STARK Contest',
+  Site_Contest_Desc: 'Stark Contests',
   Supported_Remote_Online_Judge: 'Supported Remote Online Judge',
   Statistics_Submissions_In_The_Last_Week: 'Statistics: Submissions In The Last Week',
 

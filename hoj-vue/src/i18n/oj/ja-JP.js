@@ -357,6 +357,13 @@ export const m = {
   Recent_7_Days_AC_Rank: '過去1週間のACランキング',
   Other_OJ_Contest: '他のOJの最近のコンテスト',
   Latest_Problem: '最新問題',
+  Quick_Links: 'クイックリンク',
+  Site_Blockly_Name: 'STARK プログラミングキャンプ',
+  Site_Blockly_Desc: 'Scratch 教室',
+  Site_IoT_Name: 'STARK IoT',
+  Site_IoT_Desc: 'メイカー教室',
+  Site_Contest_Name: 'STARK コンテスト',
+  Site_Contest_Desc: 'Stark コンテスト',
   Supported_Remote_Online_Judge: 'サポートされているリモートオンラインジャッジ',
   Statistics_Submissions_In_The_Last_Week: '過去1週間の提出統計',
 

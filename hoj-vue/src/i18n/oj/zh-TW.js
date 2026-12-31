@@ -357,6 +357,13 @@ export const m = {
   Recent_7_Days_AC_Rank: '最近一週過題榜單',
   Other_OJ_Contest: '其它OJ的近期比賽',
   Latest_Problem: '最新題目',
+  Quick_Links: '快速導航',
+  Site_Blockly_Name: 'STARK 編程營',
+  Site_Blockly_Desc: 'Scratch課堂',
+  Site_IoT_Name: 'STARK IoT',
+  Site_IoT_Desc: '創客課堂',
+  Site_Contest_Name: 'STARK 編程競賽',
+  Site_Contest_Desc: 'Stark競賽',
   Supported_Remote_Online_Judge: '支援的遠端評測平台',
   Statistics_Submissions_In_The_Last_Week: '最近一週提交統計',
 
